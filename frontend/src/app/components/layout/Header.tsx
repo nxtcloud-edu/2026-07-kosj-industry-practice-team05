@@ -13,7 +13,7 @@ export default function Header() {
     { name: "추천받기", path: "/recommendations" },
     { name: "저장함", path: "/saved" },
     { name: "상권 비교", path: "/compare" },
-    { name: "분석 방법", path: "/#how-it-works" },
+    { name: "AI 마케팅", path: "/marketing" },
   ];
 
   const isActive = (path: string) => {
@@ -75,7 +75,7 @@ export default function Header() {
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-[#C99728] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#b08423] transition-colors shadow-sm"
+                  className="bg-[#806018] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#674C10] transition-colors shadow-sm"
                 >
                   회원가입
                 </Link>
@@ -86,8 +86,12 @@ export default function Header() {
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-[#17211D] hover:text-[#2F7565] focus:outline-none"
+              aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="rounded-lg p-2 text-[#17211D] hover:text-[#2F7565] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7565] focus-visible:ring-offset-2"
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -97,7 +101,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-[#D9DED7]">
+        <div id="mobile-navigation" className="md:hidden bg-white border-b border-[#D9DED7]">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
               <Link
@@ -116,7 +120,7 @@ export default function Header() {
             <Link
               to="/recommendations"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full text-center mt-4 bg-[#C99728] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#b08423] transition-colors"
+              className="block w-full text-center mt-4 bg-[#806018] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#674C10] transition-colors"
             >
               추천 시작하기
             </Link>

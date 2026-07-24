@@ -6,6 +6,7 @@ const areaRoutes = require("./area.routes");
 const comparisonRoutes = require("./comparison.routes");
 const compareRoutes = require("./compare.routes");
 const metaRoutes = require("./meta.routes");
+const marketingRoutes = require("./marketing.routes");
 const recommendationRoutes = require("./recommendation.routes");
 const savedAreaRoutes = require("./savedArea.routes");
 
@@ -15,6 +16,7 @@ router.get("/", getApiInfo);
 router.use(aiRoutes);
 router.use(authRoutes);
 router.use(metaRoutes);
+router.use(marketingRoutes);
 router.use(recommendationRoutes);
 router.use(savedAreaRoutes);
 router.use(comparisonRoutes);

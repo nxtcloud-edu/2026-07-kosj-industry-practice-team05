@@ -189,6 +189,62 @@ export type ReliabilityAiExplanationResponse = {
   explanation: ReliabilityAiExplanation;
 };
 
+export type MarketingContextInput = {
+  name: string;
+  recommendationReason?: string;
+  characteristics?: string[];
+};
+
+export type MarketingGenerateInput = {
+  storeName: string;
+  businessType: string;
+  representativeItems: string;
+  targetCustomers: string;
+  tone: string;
+  eventInfo?: string;
+  commercialArea?: MarketingContextInput;
+  tourismTarget?: MarketingContextInput;
+};
+
+export type MarketingContents = {
+  storeIntroduction: string;
+  snsPost: string;
+  eventCoupon: string;
+  touristPromotion: string;
+  creationReason: string;
+};
+
+export type MarketingSafetyWarning = {
+  contentType: keyof MarketingContents;
+  contentLabel: string;
+  expression: string;
+  reason: string;
+  suggestion: string;
+};
+
+export type MarketingSafetyCorrection = MarketingSafetyWarning & {
+  replacement: string;
+};
+
+export type MarketingSafetyResult = {
+  hasRisk: boolean;
+  warnings: MarketingSafetyWarning[];
+  wasAutoCorrected?: boolean;
+  autoCorrections?: MarketingSafetyCorrection[];
+  disclaimer: string;
+};
+
+export type MarketingGenerateResponse = {
+  mode: "openai" | "rule-fallback" | string;
+  provider: string;
+  model: string | null;
+  usedFallback: boolean;
+  fallbackReason?: string | null;
+  notice: string;
+  contents: MarketingContents;
+  safety: MarketingSafetyResult;
+};
+
 export type MetaResponse = {
   categories?: BusinessCategory[];
   timeOptions?: Array<{
@@ -439,6 +495,24 @@ export function getReliabilityAiExplanation(params: {
     method: "POST",
     body: params,
     timeoutMs: 60000,
+  });
+}
+
+export function generateMarketingContent(params: MarketingGenerateInput) {
+  return fetchJson<MarketingGenerateResponse>("/marketing/generate", {
+    method: "POST",
+    body: params,
+    timeoutMs: 60000,
+    auth: false,
+  });
+}
+
+export function inspectMarketingContentSafety(contents: Partial<MarketingContents>) {
+  return fetchJson<MarketingSafetyResult>("/marketing/inspect", {
+    method: "POST",
+    body: { contents },
+    timeoutMs: 15000,
+    auth: false,
   });
 }
 
