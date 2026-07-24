@@ -1,7 +1,12 @@
-function createHttpError(statusCode, message, extra = {}) {
+﻿function createHttpError(statusCode, message, details = null) {
   const error = new Error(message);
   error.statusCode = statusCode;
-  Object.assign(error, extra);
+  error.status = statusCode;
+
+  if (details !== null) {
+    error.details = details;
+  }
+
   return error;
 }
 
