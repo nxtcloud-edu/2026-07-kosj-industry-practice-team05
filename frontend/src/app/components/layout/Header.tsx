@@ -13,6 +13,7 @@ export default function Header() {
     { name: "추천받기", path: "/recommendations" },
     { name: "저장함", path: "/saved" },
     { name: "상권 비교", path: "/compare" },
+    { name: "관광 연계", path: "/tourism" },
     { name: "AI 마케팅", path: "/marketing" },
   ];
 
@@ -36,7 +37,7 @@ export default function Header() {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden lg:flex gap-4 xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -51,7 +52,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             {isAuthenticated ? (
               <>
                 <span className="text-sm font-semibold text-[#173F35] max-w-40 truncate">
@@ -84,14 +85,14 @@ export default function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center lg:hidden">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
-              className="rounded-lg p-2 text-[#17211D] hover:text-[#2F7565] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7565] focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[#17211D] hover:text-[#2F7565] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7565] focus-visible:ring-offset-2"
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -101,7 +102,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div id="mobile-navigation" className="md:hidden bg-white border-b border-[#D9DED7]">
+        <div id="mobile-navigation" className="lg:hidden bg-white border-b border-[#D9DED7]">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
               <Link
