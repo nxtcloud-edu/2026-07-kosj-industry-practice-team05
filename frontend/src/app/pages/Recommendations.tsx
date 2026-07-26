@@ -302,20 +302,20 @@ export default function Recommendations() {
           <p className="text-[#6B726D]">업종, 운영 시간대, 타깃 연령대를 선택하면 백엔드 추천 API에서 실시간으로 순위를 불러옵니다.</p>
         </div>
 
-        <section className="bg-white rounded-2xl shadow-sm border border-[#D9DED7] p-6 mb-8">
-          <div className="grid lg:grid-cols-[1fr_auto] gap-6">
-            <div className="space-y-5">
+        <section className="bg-white rounded-2xl shadow-sm border border-[#D9DED7] p-4 sm:p-6 mb-8 min-w-0">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 min-w-0">
+            <div className="space-y-5 min-w-0">
               <div>
                 <div className="text-sm font-bold text-[#17211D] mb-2 flex items-center gap-1">
                   <BarChart3 className="w-4 h-4 text-[#2F7565]" /> 분석 업종
                 </div>
-                <div className="flex overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 hide-scrollbar">
+                <div className="flex w-full max-w-full min-w-0 overflow-x-auto pb-2 lg:pb-0 lg:flex-wrap gap-2 hide-scrollbar">
                   {categories.map((category) => (
                     <button
                       key={category.code}
                       type="button"
                       onClick={() => setSelectedCategory(category.code)}
-                      className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                      className={`min-h-11 whitespace-nowrap px-4 py-2 lg:px-3 lg:py-1.5 rounded-full text-sm lg:text-xs font-semibold transition-colors ${
                         selectedCategory === category.code
                           ? "bg-[#173F35] text-white"
                           : "bg-[#F7F6F1] text-[#6B726D] hover:bg-[#EAE8E1]"
@@ -331,12 +331,12 @@ export default function Recommendations() {
                 <div className="text-sm font-bold text-[#17211D] mb-2 flex items-center gap-1">
                   <Clock className="w-4 h-4 text-[#2F7565]" /> 운영 시간대
                 </div>
-                <div className="flex overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 hide-scrollbar">
+                <div className="flex w-full max-w-full min-w-0 overflow-x-auto pb-2 lg:pb-0 lg:flex-wrap gap-2 hide-scrollbar">
                   {TIME_OPTIONS.map((time) => (
                     <button
                       key={time.value}
                       onClick={() => setSelectedTime(time.value)}
-                      className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                      className={`min-h-11 whitespace-nowrap px-4 py-2 lg:px-3 lg:py-1.5 rounded-full text-sm lg:text-xs font-semibold transition-colors ${
                         selectedTime === time.value
                           ? "bg-[#173F35] text-white"
                           : "bg-[#F7F6F1] text-[#6B726D] hover:bg-[#EAE8E1]"
@@ -352,12 +352,12 @@ export default function Recommendations() {
                 <div className="text-sm font-bold text-[#17211D] mb-2 flex items-center gap-1">
                   <Users className="w-4 h-4 text-[#2F7565]" /> 타깃 연령대
                 </div>
-                <div className="flex overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap gap-2 hide-scrollbar">
+                <div className="flex w-full max-w-full min-w-0 overflow-x-auto pb-2 lg:pb-0 lg:flex-wrap gap-2 hide-scrollbar">
                   {AGE_OPTIONS.map((age) => (
                     <button
                       key={age.value}
                       onClick={() => toggleAge(age.value)}
-                      className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                      className={`min-h-11 whitespace-nowrap px-4 py-2 lg:px-3 lg:py-1.5 rounded-full text-sm lg:text-xs font-semibold transition-colors ${
                         selectedAges.includes(age.value)
                           ? "bg-[#C99728] text-white"
                           : "bg-[#F7F6F1] text-[#6B726D] hover:bg-[#EAE8E1]"
@@ -370,7 +370,7 @@ export default function Recommendations() {
               </div>
 
               <div className="flex flex-wrap gap-4 pt-1">
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="inline-flex min-h-11 items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={useAdjustedScore}
@@ -379,7 +379,7 @@ export default function Recommendations() {
                   />
                   <span className="text-sm text-[#17211D]">이상치 보정 점수 사용</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="inline-flex min-h-11 items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={stableOnly}
@@ -394,14 +394,14 @@ export default function Recommendations() {
             <div className="lg:border-l lg:border-[#D9DED7] lg:pl-6 flex flex-col justify-end gap-3">
               <button
                 onClick={loadRecommendations}
-                className="w-full lg:w-auto bg-[#C99728] text-white px-8 py-3 rounded-xl text-sm font-bold hover:bg-[#b08423] transition-colors shadow-sm whitespace-nowrap inline-flex items-center justify-center gap-2"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#C99728] px-8 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#b08423] lg:w-auto"
               >
                 <RefreshCw className={`w-4 h-4 ${status === "loading" ? "animate-spin" : ""}`} />
                 다시 불러오기
               </button>
               <Link
                 to={compareCodes.length >= 2 ? `/compare?areaA=${compareCodes[0]}&areaB=${compareCodes[1]}&${filterQuery}` : "/compare"}
-                className={`text-center px-5 py-2.5 rounded-xl text-sm font-bold border transition-colors ${
+                className={`inline-flex min-h-11 items-center justify-center text-center px-5 py-2.5 rounded-xl text-sm font-bold border transition-colors ${
                   compareCodes.length >= 2
                     ? "bg-white text-[#173F35] border-[#173F35] hover:bg-[#F7F6F1]"
                     : "bg-[#F7F6F1] text-[#6B726D] border-[#D9DED7]"
@@ -435,8 +435,8 @@ export default function Recommendations() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 min-w-0">
+          <div className="lg:col-span-7 space-y-4 min-w-0">
             {status === "loading" && <LoadingList />}
             {status !== "loading" && data?.items.length === 0 && <EmptyState />}
             {status !== "loading" &&
@@ -459,7 +459,7 @@ export default function Recommendations() {
               ))}
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <DetailSidePanel
               item={selectedArea}
               category={selectedCategoryInfo}
@@ -499,23 +499,23 @@ function RecommendationCard({
   return (
     <article
       onClick={onSelect}
-      className={`bg-white rounded-2xl p-5 border-2 transition-all cursor-pointer ${
+      className={`bg-white rounded-2xl p-4 sm:p-5 border-2 transition-all cursor-pointer min-w-0 ${
         selected ? "border-[#173F35] shadow-md" : "border-[#D9DED7] hover:border-[#2F7565] hover:shadow-sm"
       }`}
     >
-      <div className="flex justify-between items-start mb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex justify-between items-start gap-3 mb-4 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
+            className={`w-8 h-8 rounded-full flex shrink-0 items-center justify-center font-bold text-sm ${
               item.rank === 1 ? "bg-[#C99728] text-white" : "bg-[#F7F6F1] text-[#173F35]"
             }`}
           >
             {item.rank}
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-[#17211D] flex items-center gap-2">
-              {item.areaName}
-              <span className="text-xs font-normal text-[#6B726D] bg-[#F7F6F1] px-2 py-0.5 rounded">행정동 {item.areaCode}</span>
+          <div className="min-w-0">
+            <h3 className="text-lg font-bold text-[#17211D] flex flex-wrap items-center gap-2 min-w-0">
+              <span className="min-w-0 break-words">{item.areaName}</span>
+              <span className="shrink-0 text-xs font-normal text-[#6B726D] bg-[#F7F6F1] px-2 py-0.5 rounded">행정동 {item.areaCode}</span>
             </h3>
             <div className="flex flex-wrap items-center gap-2 mt-1">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-700">
@@ -528,8 +528,8 @@ function RecommendationCard({
             </div>
           </div>
         </div>
-        <div className="text-right">
-          <div className="text-3xl font-black text-[#173F35]">{item.score.toFixed(1)}</div>
+        <div className="shrink-0 text-right">
+          <div className="text-2xl sm:text-3xl font-black text-[#173F35]">{item.score.toFixed(1)}</div>
           {item.baseScore !== undefined && <div className="text-xs text-[#6B726D]">기본 {item.baseScore.toFixed(1)}</div>}
         </div>
       </div>
@@ -553,14 +553,15 @@ function RecommendationCard({
         <p>{item.reasons?.[0] || item.strategyGuide || "선택 조건 기준으로 추천 점수를 계산했습니다."}</p>
       </div>
 
-      <div className="flex flex-wrap gap-2 justify-end">
+      <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2 lg:justify-end">
         <button
           type="button"
+          aria-pressed={saved}
           onClick={(event) => {
             event.stopPropagation();
             onSave();
           }}
-          className={`text-sm px-4 py-2 border rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+          className={`min-h-11 text-sm px-4 py-2.5 lg:py-2 border rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors ${
             saved
               ? "border-[#2F7565] bg-[#E8F3EF] text-[#173F35]"
               : "border-[#D9DED7] text-[#17211D] hover:bg-gray-50"
@@ -570,11 +571,12 @@ function RecommendationCard({
         </button>
         <button
           type="button"
+          aria-pressed={checked}
           onClick={(event) => {
             event.stopPropagation();
             onToggleCompare();
           }}
-          className={`text-sm px-4 py-2 border rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+          className={`min-h-11 text-sm px-4 py-2.5 lg:py-2 border rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors ${
             checked
               ? "border-[#C99728] bg-[#FFF3D8] text-[#173F35]"
               : "border-[#D9DED7] text-[#17211D] hover:bg-gray-50"
@@ -585,7 +587,7 @@ function RecommendationCard({
         <Link
           to={`/detail/${item.areaCode}?${detailQuery}`}
           onClick={(event) => event.stopPropagation()}
-          className="text-sm px-4 py-2 bg-[#173F35] text-white rounded-lg font-medium hover:bg-[#0f2c25] flex items-center gap-1.5 transition-colors"
+          className="min-h-11 text-sm px-4 py-2.5 lg:py-2 bg-[#173F35] text-white rounded-lg font-medium hover:bg-[#0f2c25] flex items-center justify-center gap-1.5 transition-colors"
         >
           상세 보기 <ChevronRight className="w-4 h-4" />
         </Link>
@@ -679,7 +681,7 @@ function DetailSidePanel({
 
         <Link
           to={`/detail/${item.areaCode}?${detailQuery}`}
-          className="block text-center bg-[#173F35] text-white py-3 rounded-xl text-sm font-bold hover:bg-[#0f2c25] transition-colors"
+          className="flex min-h-11 items-center justify-center rounded-xl bg-[#173F35] py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#0f2c25]"
         >
           상세 분석 보기
         </Link>
