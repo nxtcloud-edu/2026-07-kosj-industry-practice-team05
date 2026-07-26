@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Saved from "./pages/Saved";
 import Marketing from "./pages/Marketing";
+import Tourism from "./pages/Tourism";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "saved", Component: Saved },
       { path: "compare", Component: Compare },
       { path: "marketing", Component: Marketing },
+      { path: "tourism", Component: Tourism },
       { path: "login", Component: Login },
       { path: "register", Component: Register },
     ],

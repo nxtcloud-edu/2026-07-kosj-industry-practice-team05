@@ -13,6 +13,33 @@ const CATEGORY_OPTIONS = [
   { code: "CONVENIENCE_STORE", label: "편의점" },
 ];
 
+const SAMPLE_RECOMMENDATIONS = [
+  {
+    rank: 1,
+    area: "서교동",
+    score: "73.5",
+    confidence: "98점",
+    reason: "2030 타깃 매출비율 70%, 높은 업종 전환효율",
+    rankClassName: "bg-[#C99728]",
+  },
+  {
+    rank: 2,
+    area: "역삼1동",
+    score: "68.2",
+    confidence: "95점",
+    reason: "점심 시간대(11~14시) 압도적 매출 비중",
+    rankClassName: "bg-[#6B726D]",
+  },
+  {
+    rank: 3,
+    area: "신촌동",
+    score: "65.8",
+    confidence: "92점",
+    reason: "20대 타깃 객단가 우수, 안정적 유동인구",
+    rankClassName: "bg-[#6B726D]",
+  },
+];
+
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState(CATEGORY_OPTIONS[0]);
   const [selectedTimes, setSelectedTimes] = useState<string[]>(["점심 11~14"]);
@@ -262,7 +289,44 @@ export default function Home() {
           </div>
 
           <div className="bg-white rounded-2xl shadow-sm border border-[#D9DED7] overflow-hidden">
-            <div className="overflow-x-auto">
+            <ol className="space-y-3 p-4 sm:hidden" aria-label="추천 상권 순위">
+              {SAMPLE_RECOMMENDATIONS.map((recommendation) => (
+                <li
+                  key={recommendation.rank}
+                  className="rounded-xl border border-[#D9DED7] bg-white p-4 shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${recommendation.rankClassName}`}>
+                          {recommendation.rank}
+                        </span>
+                        <h3 className="truncate text-lg font-bold text-[#173F35]">{recommendation.area}</h3>
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <div className="text-xs font-semibold text-[#6B726D]">추천 점수</div>
+                      <div className="text-xl font-bold text-[#17211D]">{recommendation.score}</div>
+                    </div>
+                  </div>
+
+                  <dl className="mt-4 grid grid-cols-[72px_1fr] gap-x-3 gap-y-2 text-sm">
+                    <dt className="font-semibold text-[#6B726D]">신뢰도</dt>
+                    <dd>
+                      <span className="inline-flex items-center gap-1 rounded bg-green-50 px-2 py-1 text-sm text-green-700">
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {recommendation.confidence}
+                      </span>
+                    </dd>
+                    <dt className="font-semibold text-[#6B726D]">핵심 이유</dt>
+                    <dd className="min-w-0 whitespace-normal break-keep leading-relaxed text-[#17211D]">
+                      {recommendation.reason}
+                    </dd>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#F7F6F1] border-b border-[#D9DED7]">
@@ -274,45 +338,23 @@ export default function Home() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D9DED7]">
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="w-8 h-8 rounded-full bg-[#C99728] text-white flex items-center justify-center font-bold">1</div>
-                    </td>
-                    <td className="px-6 py-4 font-bold text-[#173F35] text-lg">서교동</td>
-                    <td className="px-6 py-4 font-bold text-xl text-[#17211D]">73.5</td>
-                    <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1 text-sm text-green-700 bg-green-50 px-2 py-1 rounded">
-                        <ShieldCheck className="w-4 h-4" /> 98점
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-[#6B726D]">2030 타깃 매출비율 70%, 높은 업종 전환효율</td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="w-8 h-8 rounded-full bg-[#6B726D] text-white flex items-center justify-center font-bold">2</div>
-                    </td>
-                    <td className="px-6 py-4 font-bold text-[#173F35] text-lg">역삼1동</td>
-                    <td className="px-6 py-4 font-bold text-xl text-[#17211D]">68.2</td>
-                    <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1 text-sm text-green-700 bg-green-50 px-2 py-1 rounded">
-                        <ShieldCheck className="w-4 h-4" /> 95점
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-[#6B726D]">점심 시간대(11~14시) 압도적 매출 비중</td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="w-8 h-8 rounded-full bg-[#6B726D] text-white flex items-center justify-center font-bold">3</div>
-                    </td>
-                    <td className="px-6 py-4 font-bold text-[#173F35] text-lg">신촌동</td>
-                    <td className="px-6 py-4 font-bold text-xl text-[#17211D]">65.8</td>
-                    <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1 text-sm text-green-700 bg-green-50 px-2 py-1 rounded">
-                        <ShieldCheck className="w-4 h-4" /> 92점
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-[#6B726D]">20대 타깃 객단가 우수, 안정적 유동인구</td>
-                  </tr>
+                  {SAMPLE_RECOMMENDATIONS.map((recommendation) => (
+                    <tr key={recommendation.rank} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-6 py-4">
+                        <div className={`w-8 h-8 rounded-full text-white flex items-center justify-center font-bold ${recommendation.rankClassName}`}>
+                          {recommendation.rank}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 font-bold text-[#173F35] text-lg">{recommendation.area}</td>
+                      <td className="px-6 py-4 font-bold text-xl text-[#17211D]">{recommendation.score}</td>
+                      <td className="px-6 py-4">
+                        <span className="inline-flex items-center gap-1 text-sm text-green-700 bg-green-50 px-2 py-1 rounded">
+                          <ShieldCheck className="w-4 h-4" /> {recommendation.confidence}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-[#6B726D]">{recommendation.reason}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

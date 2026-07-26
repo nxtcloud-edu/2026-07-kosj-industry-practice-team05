@@ -245,6 +245,35 @@ export type MarketingGenerateResponse = {
   safety: MarketingSafetyResult;
 };
 
+export type TourismRecommendationItem = {
+  id: string;
+  tourismName: string;
+  tourismType: string;
+  location: string;
+  recommendedBusinessTypes: string[];
+  recommendationReason: string;
+  promotionIdea: string;
+  score: number;
+  matchedBy: {
+    businessType: string[];
+    area: string[];
+  };
+};
+
+export type TourismRecommendationResponse = {
+  sourceType: string;
+  notice: string;
+  criteria: {
+    businessType: string | null;
+    area: string | null;
+    limit: number;
+    matchPolicy: string;
+    scoreWeights: Record<string, number | string>;
+  };
+  items: TourismRecommendationItem[];
+  emptyMessage: string | null;
+};
+
 export type MetaResponse = {
   categories?: BusinessCategory[];
   timeOptions?: Array<{
@@ -391,6 +420,21 @@ export function getRecommendations(params: {
       minQualityScore: params.minQualityScore,
       limit: params.limit ?? 10,
     })}`
+  );
+}
+
+export function getTourismRecommendations(params: {
+  businessType?: string;
+  area?: string;
+  limit?: number;
+}) {
+  return fetchJson<TourismRecommendationResponse>(
+    `/tourism/recommendations?${buildQuery({
+      businessType: params.businessType,
+      area: params.area,
+      limit: params.limit,
+    })}`,
+    { auth: false }
   );
 }
 

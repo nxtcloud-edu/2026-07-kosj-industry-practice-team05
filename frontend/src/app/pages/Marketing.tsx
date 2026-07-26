@@ -100,24 +100,94 @@ function getInspectionError(error: unknown) {
   return "위험 표현 검사를 완료하지 못했습니다. 잠시 후 다시 검사해주세요.";
 }
 
-async function copyToClipboard(text: string) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
+type TextSelectionState =
+  | {
+      element: HTMLInputElement | HTMLTextAreaElement;
+      start: number | null;
+      end: number | null;
+      direction: "forward" | "backward" | "none" | null;
+    }
+  | null;
+
+function getActiveTextSelection(): TextSelectionState {
+  const element = document.activeElement;
+  if (!(element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement)) {
+    return null;
+  }
+
+  return {
+    element,
+    start: element.selectionStart,
+    end: element.selectionEnd,
+    direction: element.selectionDirection,
+  };
+}
+
+function restoreFocusAndSelection(
+  activeElement: Element | null,
+  textSelection: TextSelectionState,
+  ranges: Range[],
+) {
+  if (textSelection && document.contains(textSelection.element)) {
+    textSelection.element.focus({ preventScroll: true });
+    if (textSelection.start !== null && textSelection.end !== null) {
+      textSelection.element.setSelectionRange(
+        textSelection.start,
+        textSelection.end,
+        textSelection.direction || "none",
+      );
+    }
     return;
   }
+
+  if (activeElement instanceof HTMLElement && document.contains(activeElement)) {
+    activeElement.focus({ preventScroll: true });
+  }
+
+  const selection = document.getSelection();
+  if (selection && ranges.length > 0) {
+    selection.removeAllRanges();
+    ranges.forEach((range) => selection.addRange(range));
+  }
+}
+
+function copyWithExecCommand(text: string) {
+  const activeElement = document.activeElement;
+  const textSelection = getActiveTextSelection();
+  const selection = document.getSelection();
+  const ranges = selection
+    ? Array.from({ length: selection.rangeCount }, (_, index) => selection.getRangeAt(index).cloneRange())
+    : [];
 
   const textarea = document.createElement("textarea");
   textarea.value = text;
   textarea.style.position = "fixed";
   textarea.style.opacity = "0";
+  textarea.setAttribute("aria-hidden", "true");
+  textarea.setAttribute("readonly", "");
+  textarea.tabIndex = -1;
   document.body.appendChild(textarea);
   textarea.select();
   try {
-    if (!document.execCommand("copy")) {
-      throw new Error("clipboard copy was rejected");
-    }
+    return document.execCommand("copy");
   } finally {
     document.body.removeChild(textarea);
+    restoreFocusAndSelection(activeElement, textSelection, ranges);
+  }
+}
+
+export async function copyToClipboard(text: string) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Some browsers expose Clipboard API but reject it outside allowed contexts.
+    }
+  }
+
+  if (!copyWithExecCommand(text)) {
+    throw new Error("clipboard copy was rejected");
   }
 }
 
@@ -480,7 +550,7 @@ export default function Marketing() {
                             ? "수정한 문구를 다시 검사한 뒤 복사할 수 있습니다."
                             : undefined
                         }
-                        className="inline-flex min-h-10 w-fit shrink-0 items-center gap-1.5 rounded-lg border border-[#CDD5D0] px-3 py-2 text-sm font-semibold text-[#173F35] transition hover:bg-[#F7F6F1] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 rounded-lg border border-[#CDD5D0] px-3 py-2 text-sm font-semibold text-[#173F35] transition hover:bg-[#F7F6F1] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {copiedKey === section.key ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
                         {copiedKey === section.key ? "복사됨" : "복사"}

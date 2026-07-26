@@ -79,10 +79,12 @@ export default function Detail() {
     <div className="flex-grow bg-[#F7F6F1] py-8">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <button
+          type="button"
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-[#6B726D] hover:text-[#17211D] font-medium mb-6 transition-colors"
+          className="mb-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center font-medium leading-snug text-[#6B726D] transition-colors hover:text-[#17211D] sm:w-auto sm:justify-start"
         >
-          <ArrowLeft className="w-5 h-5" /> 추천 목록으로 돌아가기
+          <ArrowLeft className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 whitespace-normal break-keep">추천 목록으로 돌아가기</span>
         </button>
 
         {status === "loading" && <LoadingDetail />}
@@ -190,10 +192,13 @@ function DetailContent({
                 type="button"
                 onClick={loadReliabilityExplanation}
                 disabled={reliabilityStatus === "loading"}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#173F35] text-sm font-bold border border-[#C8DDD5] hover:bg-[#F7F6F1] disabled:opacity-60"
+                aria-busy={reliabilityStatus === "loading"}
+                className="inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-lg border border-[#C8DDD5] bg-white px-3 py-2 text-center text-sm font-bold leading-snug text-[#173F35] transition hover:bg-[#F7F6F1] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <ShieldCheck className={`w-4 h-4 ${reliabilityStatus === "loading" ? "animate-pulse" : ""}`} />
-                신뢰도 해석 보기
+                <ShieldCheck className={`h-4 w-4 shrink-0 ${reliabilityStatus === "loading" ? "animate-pulse" : ""}`} />
+                <span className="min-w-0 whitespace-normal break-keep">
+                  {reliabilityStatus === "loading" ? "신뢰도 해석 불러오는 중" : "신뢰도 해석 보기"}
+                </span>
               </button>
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-200">
                 <BarChart3 className="w-4 h-4" />
@@ -228,10 +233,13 @@ function DetailContent({
             type="button"
             onClick={loadAreaReport}
             disabled={reportStatus === "loading"}
-            className="inline-flex items-center justify-center gap-2 bg-[#FFF3D8] text-[#173F35] px-4 py-2 rounded-xl text-sm font-bold hover:bg-white disabled:opacity-60"
+            aria-busy={reportStatus === "loading"}
+            className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-[#FFF3D8] px-4 py-2.5 text-center text-sm font-bold leading-snug text-[#173F35] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Sparkles className={`w-4 h-4 ${reportStatus === "loading" ? "animate-spin" : ""}`} />
-            AI 상권 분석 리포트
+            <Sparkles className={`h-4 w-4 shrink-0 ${reportStatus === "loading" ? "animate-spin" : ""}`} />
+            <span className="min-w-0 whitespace-normal break-keep">
+              {reportStatus === "loading" ? "AI 상권 분석 리포트 생성 중" : "AI 상권 분석 리포트"}
+            </span>
           </button>
         </div>
       </section>
@@ -480,10 +488,12 @@ function ErrorPanel({ message, onRetry }: { message: string; onRetry: () => void
           <div className="font-bold">상세 정보를 불러오지 못했습니다.</div>
           <p className="text-sm mt-1">{message}</p>
           <button
+            type="button"
             onClick={onRetry}
-            className="mt-4 inline-flex items-center gap-2 bg-white border border-red-200 px-4 py-2 rounded-lg text-sm font-bold"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-center text-sm font-bold leading-snug transition hover:bg-red-100 sm:w-auto"
           >
-            <RefreshCw className="w-4 h-4" /> 다시 시도
+            <RefreshCw className="h-4 w-4 shrink-0" />
+            <span className="min-w-0 whitespace-normal break-keep">다시 시도</span>
           </button>
         </div>
       </div>
